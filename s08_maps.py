@@ -1,4 +1,4 @@
-"""Step 8 - the four poster maps (a)-(d) as 300 dpi PNG files."""
+"""Topic 8, Maps: the four poster maps (a)-(d) and the scenario chart (e) as PNG files."""
 import geopandas as gpd
 import matplotlib
 import numpy as np
@@ -6,6 +6,7 @@ import pandas as pd
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib import font_manager
 from matplotlib.colors import ListedColormap
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
@@ -24,7 +25,8 @@ CAPTION = {
     "d": "New built-up 2015–2025, 1.2 m/s. Lower bound: OSM-mapped stops. Upper bound: a stop\n"
          "anywhere on a trunk/primary/secondary/tertiary road.",
 }
-plt.rcParams["font.family"] = ["Carlito", "Calibri", "DejaVu Sans"]
+_have = {f.name for f in font_manager.fontManager.ttflist}
+plt.rcParams["font.family"] = [f for f in ("Carlito", "Calibri") if f in _have] + ["DejaVu Sans"]
 
 
 def base_axes(ax, grid, districts, title, key):
@@ -128,7 +130,7 @@ def main():
         "> 15 min in both (robust gap)", "Built-up before 2015", "Other land"])])
     save(fig, "d_robustness.png")
 
-    # (e) slide 14 chart: share of new built-up <= 15 min under three stop-data assumptions
+    # (e) chart: share of new built-up <= 15 min under three stop-data assumptions
     t = pd.read_csv(C.OUT / "tables" / "walk_access.csv")
     cols = ["new_le15_pct", "new_le15_routes_pct", "new_le15_upper_pct"]
     labs = ["Mapped OSM stops (lower bound)", "+ OSM bus-route lines", "Stop on any arterial road (upper bound)"]

@@ -1,14 +1,16 @@
-"""GEO403E Group 6 - project settings.
+"""Project settings: every threshold, date, speed and address used by the automation.
 
-Every parameter used in the slides lives here, so the jury can see where
-each number in the presentation comes from.
+Nothing is hidden in the step files, so each number on the maps and in the
+tables can be traced back to a line here.
 """
+import os
 from pathlib import Path
 
 # ---------------------------------------------------------------- paths
 ROOT = Path(__file__).resolve().parent
-DATA = ROOT / "data"            # downloaded / intermediate files
-OUT = ROOT / "outputs"          # maps, tables, GeoPackage
+HOME = Path(os.environ.get("GEO403E_HOME", ROOT))   # demo.py and the tests write elsewhere
+DATA = HOME / "data"            # downloaded / intermediate files
+OUT = HOME / "outputs"          # maps, tables, GeoPackage
 for _p in (DATA, OUT, OUT / "maps", OUT / "tables"):
     _p.mkdir(parents=True, exist_ok=True)
 
@@ -33,7 +35,7 @@ LANDSAT_BANDS = {"green": "B3", "red": "B4", "nir08": "B5",
 SR_SCALE, SR_OFFSET = 0.0000275, -0.2   # Collection 2 Level-2 surface reflectance
 MAX_SCENE_CLOUD = 40                     # % (eo:cloud_cover) per scene
 
-# 3-year epochs, two seasons each (constraint C3)
+# 3-year epochs, two seasons each
 EPOCHS = {2015: (2014, 2016), 2020: (2019, 2021), 2025: (2023, 2025)}
 SEASONS = {"spring": ("04-01", "05-31"), "summer": ("07-01", "08-31")}
 

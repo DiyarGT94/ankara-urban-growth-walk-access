@@ -1,4 +1,4 @@
-"""Step 7 - overlay of new built-up land and walking time; all result tables."""
+"""Topic 7, Access and certainty: overlay of new built-up land and walking time; all result tables."""
 import geopandas as gpd
 import numpy as np
 import pandas as pd

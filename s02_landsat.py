@@ -1,4 +1,4 @@
-"""Step 2 - Landsat 8/9 C2 L2 seasonal median composites from Planetary Computer.
+"""Topic 2, Satellite images: Landsat 8/9 C2 L2 seasonal median composites from Planetary Computer.
 
 For each epoch (2015, 2020, 2025 = 3-year windows) and season (spring, summer):
 search the STAC catalogue, mask clouds with QA_PIXEL, scale to surface

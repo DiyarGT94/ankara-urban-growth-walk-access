@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Urban growth and walking access to transit in western Ankara, 2015–2025"
+type: software
+authors:
+  - family-names: "Öztürk"
+    given-names: "Diyar"
+    affiliation: "Istanbul Technical University, Geomatics Engineering"
+version: 1.1.0
+date-released: 2026-12-27
+license: MIT
+repository-code: "https://github.com/DiyarGT94/ankara-urban-growth-walk-access"
+url: "https://diyargt94.github.io/p/2026-12-ankara-urban-growth-walk-access/"
+keywords: [remote sensing, Landsat, change detection, OpenStreetMap, network analysis, accessibility, reproducible research]

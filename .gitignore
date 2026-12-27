@@ -1,5 +1,9 @@
 __pycache__/
 *.pyc
+.pytest_cache/
 .DS_Store
+data/
 outputs/
+demo_output/
+cache/
 results*.zip

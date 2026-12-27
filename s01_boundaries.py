@@ -1,4 +1,4 @@
-"""Step 1 - district boundaries (OSM via Nominatim) and the common 30 m grid."""
+"""Topic 1, Study area: district boundaries (OSM via Nominatim) and the common 30 m grid."""
 import geopandas as gpd
 import osmnx as ox
 import pandas as pd

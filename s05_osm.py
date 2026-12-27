@@ -1,6 +1,6 @@
-"""Step 5 - OpenStreetMap walk network and transit stops (Overpass API).
+"""Topic 5, Streets and stops: OpenStreetMap walk network and transit stops (Overpass API).
 
-Large requests time out on public Overpass servers (constraint C5), so the
+Large requests time out on public Overpass servers, so the
 polygon is split into small tiles (OSMnx max_query_area_size) and the
 download is retried on other Overpass mirrors.
 """
@@ -160,7 +160,7 @@ def main():
     print(f"stops after merging features < {C.STOP_DEDUP_M} m: {len(stops):,} "
           f"{stops['mode'].value_counts().to_dict()}")
 
-    # --- bus-route lines (scenario 2 on slide 14)
+    # --- bus-route lines (scenario 'routes')
     bus_routes(poly, districts)
 
 

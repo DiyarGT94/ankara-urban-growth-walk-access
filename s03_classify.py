@@ -1,4 +1,4 @@
-"""Step 3 - WorldCover 2020 labels, Random Forest, accuracy, land-cover maps.
+"""Topic 3, Land cover: WorldCover 2020 labels, Random Forest, accuracy, land-cover maps.
 
 Training data: pure 30 m cells of ESA WorldCover 2020 (all 3 x 3 10 m
 sub-cells have the same class), matched with the 2020 epoch features.
@@ -104,7 +104,7 @@ def main():
     Xtr, ytr, Xte, yte = sample(labels, feats20, area, rng)
     print(f"training cells {len(ytr)} | test cells {len(yte)}")
 
-    # method iterations (constraint C2): 5 bands -> + texture -> all 25 features
+    # method iterations: 5 bands -> + texture -> all 25 features
     sets = {
         "5 summer bands": [n for n in names if n.endswith("_summer") and n[0] == "B"],
         "+ texture": [n for n in names if (n.endswith("_summer") and n[0] == "B")

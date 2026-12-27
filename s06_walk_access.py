@@ -1,4 +1,4 @@
-"""Step 6 - walking time to the nearest stop (multi-source Dijkstra, SciPy).
+"""Topic 6, Walking time: to the nearest stop, by multi-source Dijkstra (SciPy).
 
 Edge cost = length / v. Walking speed is constant, so one Dijkstra run in
 metres gives the result for every speed: T = distance / v.

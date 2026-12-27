@@ -1,4 +1,4 @@
-"""Step 4 - urban change 2015-2025 (probability rule + minimum mapping unit)."""
+"""Topic 4, Urban growth: change 2015-2025 (probability rule + minimum mapping unit)."""
 import json
 
 import geopandas as gpd
@@ -46,7 +46,8 @@ def main():
         n2 = (m & (code == 3)).sum() * CELL_KM2
         rows.append({"district": d["name"], "area_km2": d.area_km2, "built_2015_km2": b15,
                      "new_2015_2020_km2": n1, "new_2020_2025_km2": n2,
-                     "new_total_km2": n1 + n2, "growth_pct": 100 * (n1 + n2) / b15})
+                     "new_total_km2": n1 + n2,
+                     "growth_pct": 100 * (n1 + n2) / b15 if b15 else np.nan})
     t = pd.DataFrame(rows)
     tot = t.sum(numeric_only=True)
     tot["growth_pct"] = 100 * tot.new_total_km2 / tot.built_2015_km2

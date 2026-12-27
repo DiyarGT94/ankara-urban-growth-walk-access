@@ -1,53 +1,53 @@
-# GEO403E Grup 6 – Ankara kentsel büyüme ve yürüme erişimi: kod
+# Yeni mahalleler toplu taşımaya yürüyebiliyor mu? Batı Ankara, 2015–2025: kod
 
-Sunum ve posterdeki 4 haritayı, tabloları ve GeoPackage'ı baştan üreten Python kodu.
-Yöntem slaytlardakiyle aynı: Landsat 8/9 C2 L2 (Planetary Computer) → Random Forest
-(WorldCover 2020 etiketleri) → olasılık kuralı + MMU → OSM yürüme ağı → çok kaynaklı
-Dijkstra (SciPy) → overlay.
+**Proje sayfası:** https://diyargt94.github.io/p/2026-12-ankara-urban-growth-walk-access/ · Diyar Öztürk'ün portfolyosu [GT94](https://diyargt94.github.io)'ün bir parçası
 
-## 1. Çalıştırma: iki seçenek
+Tek komut, açık uydu ve sokak verisinden bitmiş çalışmayı üretir: Sincan, Etimesgut ve Yenimahalle nerede büyüdü, yeni alanlar durağa yürüyerek ne kadar uzak ve bu sonuç ne kadar kesin. İlk Landsat sahnesinden dört poster haritasına kadar hiçbir şey elle tıklanmaz ya da çizilmez.
 
-İnternet gerekir (Planetary Computer, Overpass, Nominatim); hesap veya API anahtarı gerekmez.
-Toplam süre yaklaşık 1–2 saat.
-
-### Seçenek A – Google Colab (önerilen, kurulum yok)
-
-1. Google Drive'a `run_in_colab.ipynb` dosyasını yükleyin, çift tıklayıp Colab'da açın.
-2. Hücreleri sırayla çalıştırın: Drive bağlama → zip yükleme → paket kurulumu → `run_all.py` → `pack_results.py`.
-3. Son hücre `results_for_claude.zip` dosyasını indirir.
-
-### Seçenek B – Kendi bilgisayarınız (conda)
-
-[Miniforge](https://github.com/conda-forge/miniforge) kurun, "Miniforge Prompt"u açın:
+## 1. Bir dakikada, internetsiz dene
 
 ```bash
-cd geo403e_g6_kod
-conda env create -f environment.yml
-conda activate geo403e
-python -m pytest tests        # 9 test geçmeli
-python run_all.py             # tüm adımlar
-python pack_results.py        # results_for_claude.zip
+pip install -r requirements.txt
+python demo.py
 ```
 
-Bir adım hata verirse ekranda devam komutu yazar, örneğin `python run_all.py 5`.
-Ekrana yazılan her şey `outputs/run_log.txt` dosyasına da kaydedilir.
+Demo küçük bir kasaba uydurur ve onu 4, 6, 7 ve 8. konuların gerçek koduna verir. Haritalar `demo_output/outputs/maps` klasörüne yazılır.
 
-## 2. Adımlar
+## 2. Çalışmanın tamamı
 
-| Adım | Dosya | Ne yapar | Yaklaşık süre |
-|---|---|---|---|
-| 1 | `s01_boundaries.py` | İlçe sınırları (Nominatim), 30 m ortak grid | < 1 dk |
-| 2 | `s02_landsat.py` | 3 epok × 2 mevsim medyan kompozit, bulut maskesi | ~40 dk |
-| 3 | `s03_classify.py` | WorldCover saf hücreleri, RF (300 ağaç), doğruluk, P(built) haritaları | 10–30 dk |
-| 4 | `s04_change.py` | Yeni yapılaşma kuralı, MMU, ilçe büyüme tablosu | < 2 dk |
-| 5 | `s05_osm.py` | OSM yürüme ağı, duraklar ve otobüs hatları (250 km² parçalar, mirror değişimi) | 20–40 dk |
-| 6 | `s06_walk_access.py` | Durak snap ≤150 m, Dijkstra, 30 m yürüme süresi | 2–5 dk |
-| 7 | `s07_overlay_stats.py` | Overlay, kapsama yüzdeleri, hız duyarlılığı, sağlamlık | < 2 dk |
-| 8 | `s08_maps.py` | Poster haritaları (a)–(d) ve senaryo grafiği (e), 300 dpi PNG | < 1 dk |
+İnternet gerekir (Planetary Computer, Overpass, Nominatim); hesap veya API anahtarı gerekmez. Toplam süre yaklaşık 1–2 saat.
+
+```bash
+python run_all.py             # bütün konular
+python run_all.py --list      # konuları göster
+python run_all.py --from 5    # 5. konudan devam et
+python run_all.py --only 8    # yalnız haritaları yeniden çiz
+python pack_results.py        # haritalar ve tablolar tek dosyada: results.zip
+python -m pytest              # 13 test geçmeli
+```
+
+- **GitHub'ın sunucusunda:** Actions › Full run › Run workflow. Haritalar ve tablolar çalıştırmanın sayfasına eklenir.
+- **Google Colab'da:** `run_in_colab.ipynb` dosyasını Colab'da açıp hücreleri sırayla çalıştırın.
+- **conda ile:** `conda env create -f environment.yml`, `conda activate geo403e`.
+
+Bir konu hata verirse ekranda devam komutu yazar. Ekrana yazılan her şey `outputs/run_log.txt` dosyasına da kaydedilir.
+
+## 3. Konular ve otomasyon
+
+| | Konu | Kendiliğinden yaptığı iş | Dosya | Süre |
+|---|---|---|---|---|
+| 1 | Çalışma alanı | İlçe sınırlarını bulur (Nominatim), üzerine ortak 30 m grid kurar | `s01_boundaries.py` | < 1 dk |
+| 2 | Uydu görüntüleri | Kullanılabilir bütün Landsat 8/9 sahnelerini bulur, bulutu maskeler, 3 dönem × 2 mevsim medyan kompozit üretir | `s02_landsat.py` | ~40 dk |
+| 3 | Arazi örtüsü | Eğitim hücrelerini WorldCover'dan kendisi seçer, Random Forest'ı (300 ağaç) eğitir, doğruluğunu ölçer, üç yılın haritasını çıkarır | `s03_classify.py` | 10–30 dk |
+| 4 | Kentsel büyüme | Değişim kuralını uygular, 0,45 ha altındaki parçaları atar, ilçe tablosunu yazar | `s04_change.py` | < 2 dk |
+| 5 | Sokaklar ve duraklar | Yürüme ağını, durakları ve otobüs hatlarını parçalar hâlinde indirir; bir sunucu yanıt vermezse diğerine geçer | `s05_osm.py` | 20–40 dk |
+| 6 | Yürüme süresi | Her sokak düğümünden durağa en kısa yürüyüşü bulur: üç durak senaryosu, üç hız | `s06_walk_access.py` | 2–5 dk |
+| 7 | Erişim ve kesinlik | Büyüme ile yürüme süresini çakıştırır: ilçe payları, hız testi, her senaryoda kalan boşluklar | `s07_overlay_stats.py` | < 2 dk |
+| 8 | Haritalar | Dört poster haritasını ve senaryo grafiğini çizer | `s08_maps.py` | < 1 dk |
 
 Tüm parametreler `config.py` içinde (epok yılları, mevsim tarihleri, eşikler, hızlar).
 
-## 3. Çıktılar ve sunumdaki karşılıkları
+## 4. Çıktılar ve sunumdaki karşılıkları
 
 | Çıktı | Sunum / poster |
 |---|---|
@@ -56,7 +56,7 @@ Tüm parametreler `config.py` içinde (epok yılları, mevsim tarihleri, eşikle
 | `outputs/maps/c_spatial_mismatch.png` | Poster (c), slayt 13 |
 | `outputs/maps/d_robustness.png` | Poster (d), slayt 14 |
 | `outputs/maps/e_stop_scenarios.png` | Slayt 14 ve poster: üç senaryolu çubuk grafik |
-| `outputs/tables/accuracy.json` | Slayt 10: OA, kappa, sınıf bazında P/R/F1, built/non-built, iterasyonlar (C2) |
+| `outputs/tables/accuracy.json` | Slayt 10: OA, kappa, sınıf bazında P/R/F1, built/non-built, iterasyonlar |
 | `outputs/tables/feature_importance.csv` | "Neden NDVI?" cevabı (ΔNDVI sırası) |
 | `outputs/tables/change_noise.json` | Gürültü oranı (sahte kayıp / kazanç) |
 | `outputs/tables/urban_growth.csv` | Slayt 11 tablosu |
@@ -69,7 +69,7 @@ Tüm parametreler `config.py` içinde (epok yılları, mevsim tarihleri, eşikle
 Konsol çıktısı da şunları yazar: eğitim/test hücre sayısı, OSM yol sayısı ve km, düğüm/kenar
 sayısı, ham OSM durak nesnesi sayısı ve birleştirilmiş durak sayısı, snap edilen durak sayısı.
 
-## 4. Önemli notlar
+## 5. Önemli notlar
 
 - **Sayılar sunumdakilerle birebir aynı çıkmayabilir.** OSM her gün güncellenir; Landsat sahne
   seçimi ve RF rastgeleliği sonucu biraz değiştirir. Sunum ve posterdeki tüm sayıları bu kodun
@@ -85,8 +85,10 @@ sayısı, ham OSM durak nesnesi sayısı ve birleştirilmiş durak sayısı, sna
   peron + stop_position) birleştirilmiş hâlidir. Ham sayı konsolda ayrıca yazılır.
 - Haritalar matplotlib ile çizilir. Poster düzeni için GeoTIFF ve GeoPackage QGIS 3'te de açılabilir.
 
-## 5. Kaynaklar
+## 6. Kaynaklar
 
 Breiman 2001 (RF) · Dijkstra 1959 · Tucker 1979 (NDVI) · Zha vd. 2003 (NDBI) ·
 Zanaga vd. 2021 (WorldCover) · Boeing 2017 (OSMnx) · Veri: USGS Landsat C2 L2,
 ESA WorldCover 2020, © OpenStreetMap katkıcıları (ODbL).
+
+GEO 403E dersi ekip projesi için yazıldı; diğer öğrencilerin adları çıkarıldı. Kod, Anthropic'in yapay zekâ modeli Claude'un yardımıyla geliştirildi. Lisans: MIT.

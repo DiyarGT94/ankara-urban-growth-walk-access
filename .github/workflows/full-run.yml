@@ -1,0 +1,36 @@
+# The whole study on GitHub's servers: open data in, maps and tables out.
+# Start it by hand under Actions > Full run > Run workflow. It takes one to two hours.
+name: Full run
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: full-run
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python run_all.py
+      - name: Tables on the run's page
+        if: always()
+        run: |
+          for t in urban_growth walk_access; do
+            f=outputs/tables/$t.csv
+            [ -f "$f" ] && { echo "### $t"; python -c "import pandas as pd,sys; d=pd.read_csv(sys.argv[1]); print('| '+' | '.join(d.columns)+' |'); print('|'+'---|'*len(d.columns)); [print('| '+' | '.join(map(str,r))+' |') for r in d.values]" "$f"; echo; } >> "$GITHUB_STEP_SUMMARY" || true
+          done
+      - if: always()
+        run: python pack_results.py
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: maps-and-tables
+          path: results.zip
+          retention-days: 90
