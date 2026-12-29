@@ -26,7 +26,7 @@ python pack_results.py        # haritalar ve tablolar tek dosyada: results.zip
 python -m pytest              # 13 test geçmeli
 ```
 
-- **GitHub'ın sunucusunda:** Actions › Full run › Run workflow. Haritalar ve tablolar çalıştırmanın sayfasına eklenir.
+- **GitHub'ın sunucusunda:** Actions › Full run › Run workflow. Haritalar ve tablolar çalıştırmanın sayfasına eklenir. 27 Aralık 2026'da bütün çalışma [bu yolla sıfırdan tekrarlandı](https://github.com/DiyarGT94/ankara-urban-growth-walk-access/actions/runs/52119214464): 1 saat 49 dakika, 23,2 yerine 23,3 km² yeni yapılaşma, tablodaki bütün yüzdeler aynı.
 - **Google Colab'da:** `run_in_colab.ipynb` dosyasını Colab'da açıp hücreleri sırayla çalıştırın.
 - **conda ile:** `conda env create -f environment.yml`, `conda activate geo403e`.
 

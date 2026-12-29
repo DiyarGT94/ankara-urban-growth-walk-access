@@ -77,6 +77,8 @@ Internet access is needed, an account or API key is not.
 
 ![Results by district, by stop scenario and by walking speed](docs/results-charts.png)
 
+**Repeated from nothing.** On 27 December 2026 GitHub's servers ran the whole study again from the open data, in 1 hour and 49 minutes ([the run with its tables](https://github.com/DiyarGT94/ankara-urban-growth-walk-access/actions/runs/52119214464)). It found 23.3 km² of new built-up land instead of 23.2; every percentage in the table and the 2.4 km² came out the same.
+
 Classification accuracy is 83.3 % overall (κ 0.76) and 92.4 % for built against non-built, measured against WorldCover, which has errors of its own. OpenStreetMap changes every day and its stop data is uneven (3.3 bus stops per built-up km² in Sincan, 20.2 in Yenimahalle), so a new run gives slightly different numbers. That is why the result is reported as a range. Metadata follow ISO 19115-1 and data quality is reported to ISO 19157.
 
 ## Data, licence and credits
